@@ -20,4 +20,10 @@ Die Spielsimulationen wurden nicht geändert. Bestehende Bilder werden wiederver
 
 Ziel: bestehender Cloudflare Worker `obst-party`, Domain obst.party. Vollständiger Inhalt von `public` als statisches Asset-Paket. Gartenwache wird durch seinen eigenen GitHub-/Workers-Build aktualisiert.
 
-Veröffentlichung und abschließende Live-Prüfung werden nach dem Upload ergänzt. Keine Tests auf einem physischen Smartphone oder nativer Betriebssystem-Teilen-Dialoge. Die Browseransichten bilden schmale Viewports nach.
+Am 27. November 2026 über den integrierten Browser im vorhandenen Worker veröffentlicht. Finale obst.party-Version: `835fe048` (Cloudflare meldet „Bereit“). Gartenwache-Update: `fd8477ed`, Build erfolgreich, GitHub-Commit `ba2aa5a`. GitHub Actions in beiden Projekten erfolgreich.
+
+Live geprüft: alle regulären obst.party-Seiten mit richtigem Titel, Canonical, OpenGraph und genau einem gemeinsamen Footer; Spieleauswahl nach Gartenwache und Rückweg zur Übersicht; Obstfangspiel startet, Teilen pausiert die Runde und Link kopieren bestätigt den richtigen Spielseiten-Link. Bei der mobilen Live-Prüfung mit 390 Pixeln kein horizontaler Überlauf und keine Browserfehler oder Warnungen. Übersicht bei 1280 Pixeln vollständig visuell geprüft.
+
+Alle sechs Gartenwache-Seiten einschließlich Fehlerseite liefern live denselben Footer wie obst.party aus. Die rechtlichen Links bleiben relativ zum jeweiligen Angebot. Die finale Garten-Spielkarte verwendet das vorhandene illustrierte Titelmotiv statt der leeren Spielfeld-Illustration; dekorative Footer-Blume überdeckt keinen Text.
+
+Live-Screenshots: `spielhalle-desktop.jpg` und `spielhalle-mobile.jpg`. Keine Tests auf einem physischen Smartphone oder nativer Betriebssystem-Teilen-Dialoge. Die Browseransichten bilden schmale Viewports nach.
