@@ -7,3 +7,8 @@
 Die Figurenreferenzen stammen aus Marios veröffentlichten Illustrationen auf mishmash.work; deren dokumentierte Herkunft geht auf Marios Journal und evolution.surf zurück. Die Bilder sind künstlerische KI-Illustrationen, keine dokumentarischen Fotos und keine Ankündigung echter Mehrspielermodi.
 
 Eine Quellcodelizenz des Gartenwache-Projekts erlaubt nicht automatisch die freie Nutzung von Namen, Porträts und persönlichkeitsbezogenen Illustrationen. Rechte Dritter bleiben bei deren Inhabern. Für die Weiterverwendung dieser Motive bitte Mario über die im Impressum genannten Kontaktdaten kontaktieren.
+
+
+## Obst-Rallye-Titelmotiv
+
+`public/obst-rallye-cover.jpg` ist die unveränderte Auslieferungskopie des neuen Obst-Rallye-Titelmotivs (1200 × 630, integriertes Imagegen). Es ist eine Werbeillustration, kein Screenshot. Vollständiger Prompt, Herkunft und Rechtehinweise: [Obst-Rallye-Bilddokumentation](https://github.com/marioobst/obst-rallye/blob/main/docs/ART.md). Die Quellcode-Lizenz gibt dieses Rasterbild und persönlichkeitsbezogene Motive nicht pauschal zur freien Nutzung frei.
