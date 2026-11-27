@@ -27,3 +27,10 @@ Live geprüft: alle regulären obst.party-Seiten mit richtigem Titel, Canonical,
 Alle sechs Gartenwache-Seiten einschließlich Fehlerseite liefern live denselben Footer wie obst.party aus. Die rechtlichen Links bleiben relativ zum jeweiligen Angebot. Die finale Garten-Spielkarte verwendet das vorhandene illustrierte Titelmotiv statt der leeren Spielfeld-Illustration; dekorative Footer-Blume überdeckt keinen Text.
 
 Live-Screenshots: `spielhalle-desktop.jpg` und `spielhalle-mobile.jpg`. Keine Tests auf einem physischen Smartphone oder nativer Betriebssystem-Teilen-Dialoge. Die Browseransichten bilden schmale Viewports nach.
+
+
+## Ergänzung: Obst-Rallye, 27. November 2026
+
+Vierte Spielkarte mit eigenem Titelmotiv im Raster aus zwei mal zwei Karten auf dem Desktop, untereinander auf dem Handy. Das eigenständige Spiel liegt auf [obst-rallye.marioobst.workers.dev](https://obst-rallye.marioobst.workers.dev/) mit [eigenem GitHub-Repository](https://github.com/marioobst/obst-rallye) und automatischer Veröffentlichung über Cloudflare Workers.
+
+Alle vier Titelbilder und Spielkarten wurden live geprüft. Bei 390 Pixeln gibt es keinen horizontalen Überlauf. Die neue Karte bis zum Spiel und der Rückweg zur Übersicht wurden tatsächlich benutzt. Der Footer verbindet nun alle vier Spiele; Informationslinks bleiben angebotsbezogen. Die Screenshots `spielhalle-desktop.jpg` und `spielhalle-mobile.jpg` zeigen den neuen Stand.
