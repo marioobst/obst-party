@@ -6,6 +6,10 @@ Die kleine Browser-Spielhalle von **Mario & Aik**.
 - [Obstfangspiel](https://obst.party/obstfangen)
 - [Gartenwache](https://gartenwache.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
 
+![Spieleübersicht auf obst.party](docs/spielhalle-desktop.jpg)
+
+[Mobile Ansicht](docs/spielhalle-mobile.jpg)
+
 Die Startseite bietet zwei große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Beide Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
 
 ## Entwickeln
