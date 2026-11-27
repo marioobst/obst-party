@@ -3,6 +3,7 @@
 Die kleine Browser-Spielhalle von **Mario & Aik**.
 
 - [Spieleübersicht auf obst.party](https://obst.party/)
+- [Obst-Rallye](https://obst-rallye.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/obst-rallye)
 - [Obstfangspiel](https://obst.party/obstfangen)
 - [Fruchtfusion](https://fruchtfusion.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/fruchtfusion)
 - [Gartenwache](https://gartenwache.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
@@ -11,7 +12,7 @@ Die kleine Browser-Spielhalle von **Mario & Aik**.
 
 [Mobile Ansicht](docs/spielhalle-mobile.jpg)
 
-Die Startseite bietet drei große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
+Die Startseite bietet vier große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
 
 ## Entwickeln
 
@@ -81,11 +82,11 @@ GitHub Actions prüft weiterhin Pushes und Pull Requests. Das ist eine zusätzli
 
 ## Gemeinsamer Footer
 
-`src/footer.mjs` und `src/footer.css` liegen identisch auch in den Gartenwache- und Fruchtfusion-Repositories. Änderungen müssen in allen drei Repositories übernommen werden. Die Builds schreiben die Navigation direkt in jede HTML-Seite, einschließlich 404: Sie bleibt ohne JavaScript nutzbar. Rechtliche Informationen bleiben angebotsbezogen, daher sind diese Links relativ zum jeweiligen Ursprung.
+`src/footer.mjs` und `src/footer.css` liegen identisch auch in den Gartenwache-, Fruchtfusion- und Obst-Rallye-Repositories. Änderungen müssen in allen vier Repositories übernommen werden. Die Builds schreiben die Navigation direkt in jede HTML-Seite, einschließlich 404: Sie bleibt ohne JavaScript nutzbar. Rechtliche Informationen bleiben angebotsbezogen, daher sind diese Links relativ zum jeweiligen Ursprung.
 
 ## Herkunft und Prüfung
 
-Eigenes Canvas-Spiel und lokal erzeugter Klang. Das vorhandene Obst-Social-Motiv und die Gartenwache-Illustrationen werden erneut verwendet; für dieses Update wurden keine neuen Rasterbilder erzeugt. Die Gestaltung ergänzt eigenes HTML, CSS und SVG. Bildherkunft: [ASSET-LICENSE.md](ASSET-LICENSE.md), [Gartenwache-Bilddokumentation](https://github.com/marioobst/gartenwache/blob/main/docs/ART.md).
+Eigenes Canvas-Spiel und lokal erzeugter Klang. Das vorhandene Obst-Social-Motiv und die Gartenwache-Illustrationen werden erneut verwendet; für Obst-Rallye wurde ein eigenes neues Titelmotiv erzeugt. [Bildherkunft und Prompt](https://github.com/marioobst/obst-rallye/blob/main/docs/ART.md). Die Gestaltung ergänzt eigenes HTML, CSS und SVG. Bildherkunft: [ASSET-LICENSE.md](ASSET-LICENSE.md), [Gartenwache-Bilddokumentation](https://github.com/marioobst/gartenwache/blob/main/docs/ART.md).
 
 Die Informationsseiten orientieren sich an Marios vorgegebenen mishmash.work-Seiten und wurden für obst.party angepasst. Die Dokumentation enthält keine Besucher oder Spielrunden. Andere Entwickler werden nicht automatisch benachrichtigt.
 
