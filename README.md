@@ -40,7 +40,7 @@ public/sharing-menu.js  Gemeinsames Teilen-Menü
 docs/                Entstehung und Veröffentlichung
 ```
 
-`public` wird mit versioniert, damit das manuell veröffentlichte Paket nachvollziehbar bleibt. Archivordner und der getrennte Gartenwache-Checkout gehören nicht in dieses Repository oder Uploadpaket.
+`public` wird mit versioniert, damit das Veröffentlichungspaket nachvollziehbar bleibt. Cloudflare baut die generierten Seiten vor jeder Veröffentlichung erneut. Archivordner und der getrennte Gartenwache-Checkout gehören nicht in dieses Repository oder Uploadpaket.
 
 ## Spielen
 
@@ -58,9 +58,25 @@ Teilen auf jeder Seite: Bluesky, Facebook, Telegram, WhatsApp, X (alphabetisch),
 
 **Ausschließlich Workers, kein Cloudflare Pages.** Bestehender Worker: `obst-party`, verbundene Domain: `obst.party`. Beobachtbarkeit ist im Dashboard deaktiviert; keine Analytics hinzufügen. Cloudflare kann unabhängig davon technisch notwendige Verbindungsdaten verarbeiten.
 
-Nach `npm run check` den vollständigen Inhalt von `public` über „Neue Bereitstellung“ im vorhandenen Worker hochladen. Nicht den Projektordner oder den Gartenwache-Checkout hochladen. Das ZIP muss die Dateien direkt im Archivstamm enthalten. `wrangler.jsonc` beschreibt Worker und Asset-Ordner für eine spätere CLI-Veröffentlichung mit bereits autorisierter Cloudflare-Anmeldung. Domain und vorhandene Routen bleiben im bestehenden Worker verwaltet.
+Seit dem 27. November 2026 ist der bestehende Worker direkt mit [marioobst/obst-party](https://github.com/marioobst/obst-party) verbunden. Änderungen auf dem Produktionsbranch `main` lösen automatisch einen Cloudflare-Workers-Build aus. Einzelne Dateien oder ZIP-Archive müssen nicht mehr im Cloudflare-Dashboard hochgeladen werden.
 
-GitHub Actions prüft bei Push und Pull Request das Veröffentlichungspaket. Die Übersicht wird derzeit per Dashboard-Upload veröffentlicht; ein GitHub-Push allein veröffentlicht sie noch nicht automatisch. Gartenwache verwendet seine eigene GitHub-Verbindung mit Workers Builds.
+Konfiguration in Cloudflare unter **obst-party → Einstellungen → Builds**:
+
+| Einstellung | Wert |
+| --- | --- |
+| Git-Repository | `marioobst/obst-party` |
+| Produktionsbranch | `main` |
+| Stammverzeichnis | `/` |
+| Build-Befehl | `npm run check` |
+| Bereitstellungsbefehl | `npx wrangler@4.169.0 deploy` |
+| Überwachte Pfade | `*` (alle Änderungen) |
+| Vorschau-Builds | ausgeschaltet |
+
+`npm run check` erzeugt die Seiten, Metadaten und Sicherheitsheader und prüft das vollständige Paket. Nur wenn dieser Schritt erfolgreich ist, wird `public` vom bestehenden Worker veröffentlicht. Bei einem fehlgeschlagenen Build bleibt die bisherige Veröffentlichung erreichbar. `wrangler.jsonc` legt Worker-Name und Asset-Ordner fest; Domain und vorhandene Routen werden im bestehenden Worker verwaltet.
+
+Der Ablauf für Änderungen: Dateien bearbeiten, lokal `npm run check` ausführen, committen und nach `main` pushen beziehungsweise einen Pull Request dorthin zusammenführen. Cloudflare baut und veröffentlicht automatisch. Status und Protokoll stehen im Worker unter **Bereitstellungen**; GitHub zeigt ebenfalls den Build-Status am Commit an. Ein lokaler, noch nicht gepushter Commit verändert die öffentliche Website nicht.
+
+GitHub Actions prüft weiterhin Pushes und Pull Requests. Das ist eine zusätzliche Prüfung; der Veröffentlichungsschritt läuft in Cloudflare Workers Builds. Die vorhandene GitHub-Installation und das bestehende Build-Token wurden weiterverwendet. Zugangsdaten gehören nicht ins Repository. Gartenwache behält seine eigene Workers-Builds-Verbindung.
 
 ## Gemeinsamer Footer
 
