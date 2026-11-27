@@ -4,13 +4,14 @@ Die kleine Browser-Spielhalle von **Mario & Aik**.
 
 - [Spieleübersicht auf obst.party](https://obst.party/)
 - [Obstfangspiel](https://obst.party/obstfangen)
+- [Fruchtfusion](https://fruchtfusion.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/fruchtfusion)
 - [Gartenwache](https://gartenwache.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
 
 ![Spieleübersicht auf obst.party](docs/spielhalle-desktop.jpg)
 
 [Mobile Ansicht](docs/spielhalle-mobile.jpg)
 
-Die Startseite bietet zwei große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Beide Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
+Die Startseite bietet drei große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
 
 ## Entwickeln
 
@@ -80,7 +81,7 @@ GitHub Actions prüft weiterhin Pushes und Pull Requests. Das ist eine zusätzli
 
 ## Gemeinsamer Footer
 
-`src/footer.mjs` und `src/footer.css` liegen identisch auch im Gartenwache-Repository. Änderungen müssen in beiden Repositories übernommen werden. Die Builds schreiben die Navigation direkt in jede HTML-Seite, einschließlich 404: Sie bleibt ohne JavaScript nutzbar. Rechtliche Informationen bleiben angebotsbezogen, daher sind diese Links relativ zum jeweiligen Ursprung.
+`src/footer.mjs` und `src/footer.css` liegen identisch auch in den Gartenwache- und Fruchtfusion-Repositories. Änderungen müssen in allen drei Repositories übernommen werden. Die Builds schreiben die Navigation direkt in jede HTML-Seite, einschließlich 404: Sie bleibt ohne JavaScript nutzbar. Rechtliche Informationen bleiben angebotsbezogen, daher sind diese Links relativ zum jeweiligen Ursprung.
 
 ## Herkunft und Prüfung
 

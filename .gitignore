@@ -2,6 +2,7 @@
 node_modules/
 .wrangler/
 gartenwache/
+fruchtfusion/
 Alte-Seite/
 *.zip
 og-image-source.png
