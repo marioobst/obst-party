@@ -12,7 +12,7 @@ Die kleine Browser-Spielhalle von **Mario & Aik**.
 
 [Mobile Ansicht](docs/spielhalle-mobile.jpg)
 
-Die Startseite bietet fünf große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
+Die Startseite bietet sechs große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
 
 ![Obstfangen – neue Gestaltung](docs/obstfangen-desktop.jpg)
 
@@ -88,7 +88,7 @@ GitHub Actions prüft weiterhin Pushes und Pull Requests. Das ist eine zusätzli
 
 ## Gemeinsamer Footer
 
-`src/footer.mjs` und `src/footer.css` liegen identisch auch in den Gartenwache-, Fruchtfusion- und Obst-Rallye-Repositories. Änderungen müssen in allen vier Repositories übernommen werden. Die Builds schreiben die Navigation direkt in jede HTML-Seite, einschließlich 404: Sie bleibt ohne JavaScript nutzbar. Rechtliche Informationen bleiben angebotsbezogen, daher sind diese Links relativ zum jeweiligen Ursprung.
+`src/footer.mjs` und `src/footer.css` liegen identisch auch in den Gartenwache-, Fruchtfusion- und Obst-Rallye-Repositories. Die gemeinsame Fußzeile wird in der Spielhalle und allen fünf eigenständigen Spiele-Repositories übernommen. Die Builds schreiben die Navigation direkt in jede HTML-Seite, einschließlich 404: Sie bleibt ohne JavaScript nutzbar. Rechtliche Informationen bleiben angebotsbezogen, daher sind diese Links relativ zum jeweiligen Ursprung.
 
 ## Herkunft und Prüfung
 
