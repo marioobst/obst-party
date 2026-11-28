@@ -15,7 +15,7 @@ for(const slug of slugs){
   const social=[...html.matchAll(/data-share="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(social,['bluesky','facebook','telegram','whatsapp','x'],`${slug}: alphabetic services`);
   footers.push(html.match(/<footer class="party-footer">.*?<\/footer>/s)?.[0]);assert.ok(footers.at(-1),`${slug}: footer`);
   for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"#]*)(?:#[^"]*)?"/g)){
-    const target=url==='/'?'index.html':url.slice(1);const gameRoute=/^\/(gartenwache|fruchtfusion|obst-rallye)(?:\/|$)/.test(url);assert.ok(gameRoute||files.includes(target)||files.includes(target+'.html'),`${slug}: ${url}`);
+    const target=url==='/'?'index.html':url.slice(1);const gameRoute=/^\/(obstgartenwache|obst-fusion|obst-rallye|obst-n-plopp|gartenwache|fruchtfusion)(?:\/|$)/.test(url);assert.ok(gameRoute||files.includes(target)||files.includes(target+'.html'),`${slug}: ${url}`);
   }
   for(const tag of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(tag[0]),`${slug}: alt attribute`);
   assert.equal(html.includes('src="/game.js"'),slug==='obstfangen',`${slug}: game only loaded on game page`);
