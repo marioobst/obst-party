@@ -6,4 +6,6 @@
 
 /* Fifth game: one generous final card on wide screens, same touch card on phones. */
 .plopp-card{--card-accent:#ebc5e8}.plopp-card .card-art{background:#cfe5be}.plopp-card .art-sticker{background:#e1eeb9;color:#426247;transform:rotate(-5deg)}
-@media(min-width:761px){.game-card.plopp-card{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plopp-card .card-art{height:100%;min-height:310px;min-width:0;width:100%;aspect-ratio:auto}.plopp-card .card-art img{height:100%;object-fit:cover}.plopp-card .card-content{padding:35px;min-width:0}.plopp-card .play-link{margin-top:25px}}
+@media(min-width:761px){.game-card.plopp-card:last-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plopp-card:last-child .card-art{height:100%;min-height:310px;min-width:0;width:100%;aspect-ratio:auto}.plopp-card:last-child .card-art img{height:100%;object-fit:cover}.plopp-card:last-child .card-content{padding:35px;min-width:0}.plopp-card:last-child .play-link{margin-top:25px}}
+
+.obstland-card .card-meta>span:first-child{color:#c8d99e}.obstland-card .play-link{background:#d9e9ae;border-color:#eaf5cb}.obstland-card h3 em{color:#d9e9ae}.obstland-card .art-sticker{background:#f0d6a0;color:#38543f}
