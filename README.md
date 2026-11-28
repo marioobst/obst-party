@@ -124,3 +124,7 @@ Auf Marios Wunsch beginnen die Spielnamen jetzt mit „Obst“. **Fruchtfusion h
 Die früheren Pfade `/gartenwache` und `/fruchtfusion` leiten mit HTTP 308 einschließlich Unterseiten und Abfrageparametern auf die neuen Pfade weiter. Repository-Namen, interne Worker-Namen und bestehende Speicherschlüssel bleiben stabil. Der neue Worker wird über `OBST_N_PLOPP` ausschließlich intern aufgerufen. Öffentliche workers.dev-Adressen und Versionsvorschauen bleiben für alle Spiele ausgeschaltet.
 
 Die gemeinsame Fußzeile verbindet alle fünf Spiele. Alle Informationsseiten, Canonicals und Teilen-Adressen verwenden die aktuellen öffentlichen Pfade. Neue Titelbilder wurden als separate Dateien erzeugt; alte Motive bleiben für die nachvollziehbare Projektgeschichte erhalten.
+
+## Obstland – 28. November 2026
+
+Sechstes Spiel: [Obstland](https://obst.party/obstland), eigener Ordner `obstland/` und eigenes öffentliches Repository [marioobst/obstland](https://github.com/marioobst/obstland). Ein eigenes Sechs-mal-sechs-Aufbau-Puzzle mit sieben Tagen, zugbasierten Nächten, vier Dorfgebäuden und zwei Spielarten. Eigene Musik und Effekte sind auf Marios Wunsch standardmäßig an und starten nach der ersten bewussten Spielaktion. Quellen und Herkunft sind im Spiele-Repository dokumentiert. Neue interne Service-Bindung `OBSTLAND`; Worker- und Versions-URLs bleiben deaktiviert. Übersicht, Sitemap und gemeinsamer Footer verbinden alle sechs Spiele.

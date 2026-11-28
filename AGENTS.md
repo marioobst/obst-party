@@ -26,3 +26,7 @@ Seit Marios Vorgabe vom 28. November 2026 liegen alle Spiele unter eigenen Pfade
 ## Spielnamen
 
 Seit Marios Vorgabe vom 28. November 2026 beginnen alle Spielnamen mit „Obst“ (Großschreibung ist möglich). Aktuell: Obstfangen!, Obstgartenwache, Obst-Fusion, Obst-Rallye und OBST ’n PLOPP. Bestehende Repository-/Worker-IDs und lokale Speicherschlüssel beim Umbenennen erhalten; frühere öffentliche Pfade dauerhaft auf die neuen Adressen weiterleiten.
+
+## Obstland
+
+Seit 28. November 2026 gehört Obstland als sechstes Spiel hinzu: eigener Ordner und Repository `obstland`, öffentliche Adresse `/obstland`, private Service-Bindung `OBSTLAND`. Mario wünscht für dieses Spiel Ton standardmäßig an; hörbar nach der ersten bewussten Spielaktion und jederzeit abschaltbar. Die anderen Spiele behalten ihre Toneinstellungen.

@@ -3,7 +3,8 @@ export const games=Object.freeze([
   {path:'/obstgartenwache',binding:'GARTENWACHE'},
   {path:'/obst-fusion',binding:'FRUCHTFUSION'},
   {path:'/obst-rallye',binding:'OBST_RALLYE'},
-  {path:'/obst-n-plopp',binding:'OBST_N_PLOPP'}
+  {path:'/obst-n-plopp',binding:'OBST_N_PLOPP'},
+  {path:'/obstland',binding:'OBSTLAND'}
 ]);
 
 export const aliases=Object.freeze([{from:'/gartenwache',to:'/obstgartenwache'},{from:'/fruchtfusion',to:'/obst-fusion'},{from:'/obstplopp',to:'/obst-n-plopp'}]);
