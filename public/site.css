@@ -3,3 +3,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .fusion-card .card-meta>span:first-child{color:#f6a4c2}.fusion-card .play-link{background:#f6b4ce;border-color:#ffd5e3}.fusion-card .play-link:hover{background:#ffd2e3}.fusion-card .art-sticker{background:#d5f76b}.rally-card .card-meta>span:first-child{color:#9cded7}.rally-card .play-link{background:#a8ded4;border-color:#cef5e9}.rally-card .play-link:hover{background:#cef5e9}.rally-card .art-sticker{background:#f6cf79;color:#3d3540}.rally-card h3 em{color:#9cded7}
+
+/* Fifth game: one generous final card on wide screens, same touch card on phones. */
+.plopp-card{--card-accent:#ebc5e8}.plopp-card .card-art{background:#cfe5be}.plopp-card .art-sticker{background:#e1eeb9;color:#426247;transform:rotate(-5deg)}
+@media(min-width:761px){.game-card.plopp-card{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plopp-card .card-art{height:100%;min-height:310px;min-width:0;width:100%;aspect-ratio:auto}.plopp-card .card-art img{height:100%;object-fit:cover}.plopp-card .card-content{padding:35px;min-width:0}.plopp-card .play-link{margin-top:25px}}
