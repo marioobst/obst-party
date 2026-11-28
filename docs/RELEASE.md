@@ -48,3 +48,11 @@ Geprüft vor der Veröffentlichung:
 - Screenshots: [Desktop](obstfangen-desktop.jpg), [Handy](obstfangen-mobile.jpg). Vollständige Bildprompts: [OBSTFANGEN-ART.md](OBSTFANGEN-ART.md).
 
 Veröffentlichung erfolgt über einen vollständigen Pull Request in `marioobst/obst-party` und den bestehenden automatischen Cloudflare-Workers-Build von `main`. Öffentliche Adresse bleibt https://obst.party/obstfangen. Die privaten Workers und deren ausgeschaltete workers.dev- und Vorschau-Adressen bleiben unverändert konfiguriert.
+
+## Fünftes Spiel und Namen – 28. November 2026
+
+**OBST ’n PLOPP** ergänzt die Spieleübersicht mit eigener illustrierter Karte und wird über einen eigenen privaten Worker eingebunden. Der gemeinsame Footer wurde in allen fünf Repositories ergänzt. Aktuelle Namen: Obstfangen!, Obstgartenwache, Obst-Fusion, Obst-Rallye und OBST ’n PLOPP.
+
+Neue öffentliche Pfade `/obstgartenwache` und `/obst-fusion`; frühere Pfade werden mit HTTP 308 einschließlich Unterpfaden und Query weitergeleitet. Die zehn Gateway-Tests prüfen auch diese Weiterleitungen und alle vier privaten Spiele-Bindings. Repository-Namen, Worker-Namen und Speicherkennungen der bestehenden Spiele bleiben gleich. Neue Titelmotive, Canonicals, OpenGraph und Teile-Adressen verwenden die aktuellen Namen. Das Garten-Team aus Blumen bleibt erhalten.
+
+Die schmalen Spielköpfe wurden im integrierten Browser bei 320 Pixeln geprüft. Dabei gefundene Überbreite des längeren Gartennamens und die getrennte alte Fusion-Überschrift wurden korrigiert. Für das neue Spiel stehen die detaillierten Prüfungen und Bildprompts in seinem eigenen Repository unter docs/RELEASE.md und docs/ART.md.

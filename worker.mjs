@@ -1,14 +1,19 @@
 // Public entrance. Games are separate Workers reached only through service bindings.
 export const games=Object.freeze([
-  {path:'/gartenwache',binding:'GARTENWACHE'},
-  {path:'/fruchtfusion',binding:'FRUCHTFUSION'},
-  {path:'/obst-rallye',binding:'OBST_RALLYE'}
+  {path:'/obstgartenwache',binding:'GARTENWACHE'},
+  {path:'/obst-fusion',binding:'FRUCHTFUSION'},
+  {path:'/obst-rallye',binding:'OBST_RALLYE'},
+  {path:'/obst-n-plopp',binding:'OBST_N_PLOPP'}
 ]);
+
+export const aliases=Object.freeze([{from:'/gartenwache',to:'/obstgartenwache'},{from:'/fruchtfusion',to:'/obst-fusion'},{from:'/obstplopp',to:'/obst-n-plopp'}]);
 
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
     if(!['GET','HEAD'].includes(request.method))return new Response('Diese Website unterstützt nur GET und HEAD.',{status:405,headers:{Allow:'GET, HEAD','Content-Type':'text/plain; charset=utf-8'}});
+    const alias=aliases.find(a=>url.pathname===a.from||url.pathname.startsWith(a.from+'/'));
+    if(alias){url.pathname=alias.to+url.pathname.slice(alias.from.length);if(url.pathname===alias.to+'/')url.pathname=alias.to;return Response.redirect(url.href,308);}
     const game=games.find(g=>url.pathname===g.path||url.pathname.startsWith(g.path+'/'));
     if(!game)return env.ASSETS.fetch(request);
     if(url.pathname===game.path+'/'){

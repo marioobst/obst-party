@@ -21,7 +21,7 @@ function assets(directory){return {async fetch(request){
   return new Response(request.method==='HEAD'?null:await readFile(file),{status,headers});
  }catch{return new Response('Projekt bitte zuerst bauen: npm run build',{status:503});}
  }};}
-const env={ASSETS:assets(path.join(root,'public')),GARTENWACHE:assets(path.join(root,'gartenwache/dist')),FRUCHTFUSION:assets(path.join(root,'fruchtfusion/dist')),OBST_RALLYE:assets(path.join(root,'obst-rallye/dist'))};
+const env={ASSETS:assets(path.join(root,'public')),GARTENWACHE:assets(path.join(root,'gartenwache/dist')),FRUCHTFUSION:assets(path.join(root,'fruchtfusion/dist')),OBST_RALLYE:assets(path.join(root,'obst-rallye/dist')),OBST_N_PLOPP:assets(path.join(root,'obst-n-plopp/dist'))};
 const server=createServer(async(req,res)=>{
  try{const response=await worker.fetch(new Request('http://127.0.0.1:8787'+req.url,{method:req.method,headers:req.headers}),env);res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}
  catch{res.writeHead(500,{'Content-Type':'text/plain'});res.end('Preview failed.');}

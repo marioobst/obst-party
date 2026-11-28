@@ -22,3 +22,7 @@ Für Browseraktionen ausschließlich den integrierten ChatGPT-Browser (In-App-Br
 ## Öffentliche Spiele-Adressen
 
 Seit Marios Vorgabe vom 28. November 2026 liegen alle Spiele unter eigenen Pfaden auf `https://obst.party/`. Keine öffentlichen workers.dev-Spieladressen und keine öffentlichen Versionsvorschauen. Eigene Repositories und Workers Builds beibehalten; Spiele intern über Service Bindings des obst-party-Workers einbinden. Canonical, OpenGraph, Navigation, Dateien und Teilen-URLs müssen den öffentlichen Spielpfad berücksichtigen.
+
+## Spielnamen
+
+Seit Marios Vorgabe vom 28. November 2026 beginnen alle Spielnamen mit „Obst“ (Großschreibung ist möglich). Aktuell: Obstfangen!, Obstgartenwache, Obst-Fusion, Obst-Rallye und OBST ’n PLOPP. Bestehende Repository-/Worker-IDs und lokale Speicherschlüssel beim Umbenennen erhalten; frühere öffentliche Pfade dauerhaft auf die neuen Adressen weiterleiten.

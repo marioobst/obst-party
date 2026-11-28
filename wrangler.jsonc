@@ -25,6 +25,10 @@
     {
       "binding": "OBST_RALLYE",
       "service": "obst-rallye"
+    },
+    {
+      "binding": "OBST_N_PLOPP",
+      "service": "obst-n-plopp"
     }
   ]
 }

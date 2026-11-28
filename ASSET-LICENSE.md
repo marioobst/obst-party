@@ -18,3 +18,7 @@ Eine Quellcodelizenz des Gartenwache-Projekts erlaubt nicht automatisch die frei
 `public/obstfangen-cover.jpg` (1200 × 630) und `public/obstgarten.jpg` (1200 × 1000) wurden mit dem integrierten Imagegen-Werkzeug eigens für diese Überarbeitung erstellt. Vollständige Prompts und Aufbereitung: [docs/OBSTFANGEN-ART.md](docs/OBSTFANGEN-ART.md). Das Titelmotiv ist eine Illustration, kein Spiel-Screenshot. Diese Rasterbilder werden durch die MIT-Quellcodelizenz nicht pauschal zur freien Nutzung freigegeben.
 
 Die Frucht-SVGs in `src/catch-fruits.mjs` stammen aus dem eigenen Fruchtfusion-Projekt und stehen wie der übrige eigene Code unter MIT. `src/catch-art.mjs` und der Canvas-Korb sind eigene Zeichnungen. Es werden keine fremden Spielgrafiken, Schriftdateien oder Audiopakete verwendet.
+
+## Fünfte Spielkarte und neue Spielnamen
+
+`public/obst-n-plopp-cover.jpg` ist die unveränderte Auslieferungskopie des eigenen neuen Titelmotivs für OBST ’n PLOPP: [Herkunft und Prompts](https://github.com/marioobst/obst-n-plopp/blob/main/docs/ART.md). `public/obst-fusion-cover.jpg` und `public/obstgartenwache-cover.jpg` stammen aus den jeweiligen eigenen Titelbearbeitungen: [Obst-Fusion](https://github.com/marioobst/fruchtfusion/blob/main/docs/RENAME-ART.md), [Obstgartenwache](https://github.com/marioobst/gartenwache/blob/main/docs/RENAME-ART.md). Die bisherigen Rasterbild- und Persönlichkeitsrechte bleiben zu beachten.
