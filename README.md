@@ -128,3 +128,9 @@ Die gemeinsame Fußzeile verbindet alle fünf Spiele. Alle Informationsseiten, C
 ## Obstland – 28. November 2026
 
 Sechstes Spiel: [Obstland](https://obst.party/obstland), eigener Ordner `obstland/` und eigenes öffentliches Repository [marioobst/obstland](https://github.com/marioobst/obstland). Ein eigenes Sechs-mal-sechs-Aufbau-Puzzle mit sieben Tagen, zugbasierten Nächten, vier Dorfgebäuden und zwei Spielarten. Eigene Musik und Effekte sind auf Marios Wunsch standardmäßig an und starten nach der ersten bewussten Spielaktion. Quellen und Herkunft sind im Spiele-Repository dokumentiert. Neue interne Service-Bindung `OBSTLAND`; Worker- und Versions-URLs bleiben deaktiviert. Übersicht, Sitemap und gemeinsamer Footer verbinden alle sechs Spiele.
+
+## CI für vollständige Änderungen
+
+Die Spieleübersicht wird bei Pushes auf `main` und bei fertigen Pull Requests nach `main` geprüft. Arbeitszweige können zunächst vollständig befüllt werden, ohne für jeden Zwischenstand einen fehlschlagenden Paketlauf zu starten. Entwurfs-Pull-Requests überspringen den Job; „Ready for review“ startet ihn. Neuere Änderungen ersetzen noch laufende Prüfungen desselben Zweigs beziehungsweise Pull Requests. Routingtests und das vollständige Veröffentlichungspaket werden unverändert mit `npm run check` geprüft. Cloudflare Workers Builds veröffentlicht weiterhin ausschließlich den Produktionsbranch `main`.
+
+Die Erklärung zur GitHub-Fehlermail für den früheren Commit `1138d83` und die Abgrenzung zur erfolgreichen Veröffentlichung stehen in [docs/CI.md](docs/CI.md).
