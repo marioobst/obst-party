@@ -5,14 +5,14 @@ Die kleine Browser-Spielhalle von **Mario & Aik**.
 - [Spieleübersicht auf obst.party](https://obst.party/)
 - [Obst-Rallye](https://obst.party/obst-rallye/) mit [eigenem Repository](https://github.com/marioobst/obst-rallye)
 - [Obstfangspiel](https://obst.party/obstfangen)
-- [Fruchtfusion](https://obst.party/fruchtfusion/) mit [eigenem Repository](https://github.com/marioobst/fruchtfusion)
-- [Gartenwache](https://obst.party/gartenwache/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
+- [Obst-Fusion](https://obst.party/obst-fusion/) mit [eigenem Repository](https://github.com/marioobst/fruchtfusion)
+- [Obstgartenwache](https://obst.party/obstgartenwache/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
 
 ![Spieleübersicht auf obst.party](docs/spielhalle-desktop.jpg)
 
 [Mobile Ansicht](docs/spielhalle-mobile.jpg)
 
-Die Startseite bietet vier große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
+Die Startseite bietet fünf große illustrierte Spielkarten. Das bisherige Obstfangspiel hat eine eigene Adresse und behält seine Spielregeln. Alle Spiele und alle Informationsseiten tragen denselben verspielten Footer mit Spieleauswahl, Impressum, Datenschutz, Mario & Aik und Quellen. Gartenwache hat zusätzlich einen Rückweg zur Übersicht im Kopfbereich. Informationslinks führen zu den Angaben des jeweiligen Angebots.
 
 ![Obstfangen – neue Gestaltung](docs/obstfangen-desktop.jpg)
 
@@ -101,8 +101,26 @@ Prüfung: [docs/RELEASE.md](docs/RELEASE.md). Frühere Veröffentlichungen und u
 
 ## Öffentliche Adressen seit 28. November 2026
 
-Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
+Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/obstgartenwache, https://obst.party/obst-fusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
 
 Der Worker `obst-party` ist der öffentliche Einstieg und ruft die drei eigenständigen Spiele über interne Cloudflare Service Bindings auf. Die Spiele behalten ihre eigenen Repositories und automatischen Workers Builds; Aktualisierungen benötigen keinen neuen Build der Spielhalle. Alle vier Wrangler-Konfigurationen setzen `workers_dev: false` und `preview_urls: false`. Es werden keine öffentlichen Ersatzadressen oder externen Proxy-Fetches verwendet.
 
 Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlüssel je Spiel. Zuvor unter einer alten Worker-Adresse gespeicherte Daten werden durch den Ursprungswechsel nicht automatisch übertragen. Die Merken-Funktionen bleiben freiwillig. Ein neues Spiel erhält künftig ebenfalls einen obst.party-Pfad und einen ausschließlich intern erreichbaren Worker.
+
+## Fünf Spiele und gemeinsame Namen – 28. November 2026
+
+Neu: **[OBST ’n PLOPP](https://obst.party/obst-n-plopp)** mit eigenem Ordner `obst-n-plopp`, [Repository](https://github.com/marioobst/obst-n-plopp), drei illustrierten Welten und 30 Bubble-Puzzle-Levels. Code, Tests, Bildprompts, Speicherverhalten und Workers-Builds sind dort dokumentiert.
+
+Auf Marios Wunsch beginnen die Spielnamen jetzt mit „Obst“. **Fruchtfusion heißt Obst-Fusion**, **Gartenwache heißt Obstgartenwache**. Sonnenblumen, Lavendel und Bienen bleiben das Team, das den Obstgarten schützt. Spielregeln und freiwillige Speicherstände dieser bestehenden Spiele werden nicht verändert.
+
+| Spielname | Öffentlicher Pfad | Repository / interner Worker |
+| --- | --- | --- |
+| Obstfangen! | `/obstfangen` | `obst-party` |
+| Obstgartenwache | `/obstgartenwache` | `gartenwache` |
+| Obst-Fusion | `/obst-fusion` | `fruchtfusion` |
+| Obst-Rallye | `/obst-rallye` | `obst-rallye` |
+| OBST ’n PLOPP | `/obst-n-plopp` | `obst-n-plopp` |
+
+Die früheren Pfade `/gartenwache` und `/fruchtfusion` leiten mit HTTP 308 einschließlich Unterseiten und Abfrageparametern auf die neuen Pfade weiter. Repository-Namen, interne Worker-Namen und bestehende Speicherschlüssel bleiben stabil. Der neue Worker wird über `OBST_N_PLOPP` ausschließlich intern aufgerufen. Öffentliche workers.dev-Adressen und Versionsvorschauen bleiben für alle Spiele ausgeschaltet.
+
+Die gemeinsame Fußzeile verbindet alle fünf Spiele. Alle Informationsseiten, Canonicals und Teilen-Adressen verwenden die aktuellen öffentlichen Pfade. Neue Titelbilder wurden als separate Dateien erzeugt; alte Motive bleiben für die nachvollziehbare Projektgeschichte erhalten.
