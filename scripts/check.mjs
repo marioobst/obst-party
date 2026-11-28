@@ -19,6 +19,7 @@ for(const slug of slugs){
   }
   for(const tag of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(tag[0]),`${slug}: alt attribute`);
   assert.equal(html.includes('src="/game.js"'),slug==='obstfangen',`${slug}: game only loaded on game page`);
+  if(slug==='obstfangen'){assert.ok(!html.includes('__CATCH_BASKET__'),'basket illustration resolved');for(const id of ['sound-label','catch-stage','catch-help','catch-calm','catch-left','catch-right'])assert.ok(ids.includes(id),'game control '+id);assert.ok(html.includes('obstfangen-cover.jpg'),'game uses its own social cover');}
 }
 assert.equal(new Set(footers).size,1,'same footer on all pages, including 404');
 for(const file of files)assert.ok((await stat(new URL(file,root))).size<2*1024*1024,file+' asset budget');

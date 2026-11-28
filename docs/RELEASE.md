@@ -34,3 +34,17 @@ Live-Screenshots: `spielhalle-desktop.jpg` und `spielhalle-mobile.jpg`. Keine Te
 Vierte Spielkarte mit eigenem Titelmotiv im Raster aus zwei mal zwei Karten auf dem Desktop, untereinander auf dem Handy. Das eigenständige Spiel liegt auf [obst-rallye.marioobst.workers.dev](https://obst-rallye.marioobst.workers.dev/) mit [eigenem GitHub-Repository](https://github.com/marioobst/obst-rallye) und automatischer Veröffentlichung über Cloudflare Workers.
 
 Alle vier Titelbilder und Spielkarten wurden live geprüft. Bei 390 Pixeln gibt es keinen horizontalen Überlauf. Die neue Karte bis zum Spiel und der Rückweg zur Übersicht wurden tatsächlich benutzt. Der Footer verbindet nun alle vier Spiele; Informationslinks bleiben angebotsbezogen. Die Screenshots `spielhalle-desktop.jpg` und `spielhalle-mobile.jpg` zeigen den neuen Stand.
+
+## Obstfangen! – neue Gestaltung, 28. November 2026
+
+Eigene sonnige Obstgarten-Illustration, sechs gezeichnete Fruchtfiguren, Weidenkorb mit kleinen Fanganimationen, klarer Spielstand und Herzleiste. Neues Titelmotiv für die Spieleübersicht und OpenGraph. Große Lenktasten ergänzen Finger, Maus, Pfeiltasten und A/D. Großansicht, Spielhilfe und ruhigere Effekte; Ton ist zunächst aus. Regeln bleiben: zehn Punkte pro guter Frucht, drei Leben, zunehmendes Tempo. Keine neue Bibliothek, keine dauerhafte Speicherung oder Telemetrie. Hintergrundwechsel, Hilfe und Teilen pausieren; bewusstes Fortsetzen bleibt erforderlich.
+
+Geprüft vor der Veröffentlichung:
+
+- `npm run check`: neun Tests für die privaten Spielpfade sowie Prüfung aller sieben HTML-Seiten, Dateien, Footer, Canonicals, Teilen-Dienste und CSP erfolgreich. `node --check public/game.js` erfolgreich.
+- Integrierter ChatGPT-Browser: Desktop 1280 × 900, Handy 390 × 844 und 320 × 740, Tablet 768 × 1024; Querformat-Großansicht 844 × 390. Keine externe Browsersteuerung. Kein horizontaler Überlauf in den überprüften Handyansichten; Lenktasten mindestens 46 Pixel hoch.
+- Eine echte Frucht gefangen und zehn Punkte erhalten. Verpasste Früchte bis null Leben, Spielende und Neustart tatsächlich durchgespielt. Maussteuerung, Pfeiltaste, Pause, Fortsetzen, Hilfe, Teilen-Pause, Ton einschalten und ruhigere Effekte bedient. Großansicht geöffnet und mit Escape wieder verlassen.
+- Keine Fehler oder Warnungen in der Browserkonsole. Alle sichtbaren Fruchtgrafiken geladen. Keine Prüfung auf einem physischen Touchgerät oder des nativen Betriebssystem-Teilen-Dialogs.
+- Screenshots: [Desktop](obstfangen-desktop.jpg), [Handy](obstfangen-mobile.jpg). Vollständige Bildprompts: [OBSTFANGEN-ART.md](OBSTFANGEN-ART.md).
+
+Veröffentlichung erfolgt über einen vollständigen Pull Request in `marioobst/obst-party` und den bestehenden automatischen Cloudflare-Workers-Build von `main`. Öffentliche Adresse bleibt https://obst.party/obstfangen. Die privaten Workers und deren ausgeschaltete workers.dev- und Vorschau-Adressen bleiben unverändert konfiguriert.
