@@ -29,6 +29,10 @@
     {
       "binding": "OBST_N_PLOPP",
       "service": "obst-n-plopp"
+    },
+    {
+      "binding": "OBSTLAND",
+      "service": "obstland"
     }
   ]
 }
