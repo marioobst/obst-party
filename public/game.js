@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),field=$('field'),stage=$('catch-stage');
  const fruits=['apple','pear','orange','lemon','cherry','berry'],pictures={};
  let width=700,height=420,x=350,target=350,score=0,lives=3,mode='ready',items=[],sparks=[],labels=[],harvest=[],elapsed=0,spawnIn=1.2,last=0,raf=0,muted=true,audio=null,toastTime=0,pulse=0,hurt=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const keys=new Set();let inertElements=[];
+ const keys=new Set();let inertElements=[],shownScore=-1,shownLevel=-1,shownLives=-1;
  $('catch-calm').checked=calm;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  for(const name of [...fruits,'bad']){const image=new Image();image.onload=()=>{if(mode!=='playing')draw();};image.src='/catch-'+name+'.svg';pictures[name]=image;}
@@ -11,7 +11,8 @@
  function enableAudio(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio&&!audio)audio=new Audio();if(audio?.state==='suspended')audio.resume().catch(()=>{});}catch{}}
  function updateSound(){const on=!muted;$('sound-label').textContent=on?'Ton an':'Ton aus';$('sound').setAttribute('aria-pressed',String(on));$('sound').setAttribute('aria-label',on?'Ton ausschalten':'Ton einschalten');$('sound').querySelector('svg').innerHTML='<path d="M11 4 5 8H2v8h3l6 4Z"/><path d="'+(on?'M15 8q4 4 0 8m3-11q7 7 0 14':'M16 8l6 8m0-8-6 8')+'"/>';}
  function hud(){
-  $('score').textContent=String(score);$('level').textContent=String(1+Math.floor(elapsed/25)).padStart(2,'0');
+  if(score!==shownScore){$('score').textContent=String(score);shownScore=score;}const level=1+Math.floor(elapsed/25);if(level!==shownLevel){$('level').textContent=String(level).padStart(2,'0');shownLevel=level;}
+  if(lives===shownLives)return;shownLives=lives;
   $('lives').innerHTML=Array.from({length:3},(_,i)=>`<svg class="catch-heart${i<lives?'':' empty'}" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3.4 12.8C-3 6.5 5.4-2 12 4.6 18.6-2 27 6.5 20.6 12.8Z"/></svg>`).join('');
   $('lives').setAttribute('aria-label',`${lives} Leben`);
  }
