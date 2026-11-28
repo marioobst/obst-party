@@ -63,4 +63,3 @@ Constraints: absolutely no text, letters, numbers, title, labels or watermark. N
 Beide Originalausgaben und die finalen JPEG-Dateien wurden visuell geprüft. Das Titelmotiv trägt den richtigen Titel einschließlich Ausrufezeichen. Der Hintergrund ist textfrei und enthält weder Korb noch fallende Früchte; die Mitte bleibt offen. Beide Bilder verwenden zusammenpassende warme Obstgartenfarben und enthalten keine erkennbaren fremden Marken oder realen Menschen.
 
 Die MIT-Lizenz des eigenen Programmcodes ist keine pauschale Freigabe dieser Rasterillustrationen, Namen oder anderer Marken- und Persönlichkeitsrechte. Fragen zur Weiterverwendung bitte an Mario richten. Es wird keine Lizenz eines fremden Spiels für diese neu erzeugten Bilder behauptet. Alle Bilddateien werden vom eigenen Ursprung ausgeliefert; ein Besuch des Spiels startet keine Bildgenerierung und kontaktiert keinen KI-Bilddienst.
-
