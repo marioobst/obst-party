@@ -3,10 +3,10 @@
 Die kleine Browser-Spielhalle von **Mario & Aik**.
 
 - [Spieleübersicht auf obst.party](https://obst.party/)
-- [Obst-Rallye](https://obst-rallye.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/obst-rallye)
+- [Obst-Rallye](https://obst.party/obst-rallye/) mit [eigenem Repository](https://github.com/marioobst/obst-rallye)
 - [Obstfangspiel](https://obst.party/obstfangen)
-- [Fruchtfusion](https://fruchtfusion.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/fruchtfusion)
-- [Gartenwache](https://gartenwache.marioobst.workers.dev/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
+- [Fruchtfusion](https://obst.party/fruchtfusion/) mit [eigenem Repository](https://github.com/marioobst/fruchtfusion)
+- [Gartenwache](https://obst.party/gartenwache/) mit [eigenem Repository](https://github.com/marioobst/gartenwache)
 
 ![Spieleübersicht auf obst.party](docs/spielhalle-desktop.jpg)
 
@@ -16,7 +16,7 @@ Die Startseite bietet vier große illustrierte Spielkarten. Das bisherige Obstfa
 
 ## Entwickeln
 
-Node.js 22 oder neuer und für die Vorschau Python 3. Keine npm-Abhängigkeiten zum Bauen oder Spielen.
+Node.js 22 oder neuer. Keine npm-Abhängigkeiten zum Bauen oder Spielen.
 
 ```sh
 npm run check
@@ -35,7 +35,7 @@ src/footer.css       Gemeinsame Footer-Gestaltung
 src/author.json      Bereits veröffentlichte Autorenangaben
 scripts/build.mjs    Öffentliche Seiten und CSP-Hashes
 scripts/check.mjs    Prüfung des Veröffentlichungspakets
-scripts/preview.py   Vorschau mit HTML-Routen und Headern
+scripts/preview.mjs  Vorschau mit privaten Spielpfaden und Headern
 public/              Vollständiges Cloudflare-Uploadpaket
 public/game.js       Bisheriges Canvas-Obstfangspiel
 public/sharing-menu.js  Gemeinsames Teilen-Menü
@@ -91,3 +91,12 @@ Eigenes Canvas-Spiel und lokal erzeugter Klang. Das vorhandene Obst-Social-Motiv
 Die Informationsseiten orientieren sich an Marios vorgegebenen mishmash.work-Seiten und wurden für obst.party angepasst. Die Dokumentation enthält keine Besucher oder Spielrunden. Andere Entwickler werden nicht automatisch benachrichtigt.
 
 Prüfung: [docs/RELEASE.md](docs/RELEASE.md). Frühere Veröffentlichungen und ursprünglicher Obst-Bildbrief: [docs/HISTORY.md](docs/HISTORY.md).
+
+
+## Öffentliche Adressen seit 28. November 2026
+
+Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
+
+Der Worker `obst-party` ist der öffentliche Einstieg und ruft die drei eigenständigen Spiele über interne Cloudflare Service Bindings auf. Die Spiele behalten ihre eigenen Repositories und automatischen Workers Builds; Aktualisierungen benötigen keinen neuen Build der Spielhalle. Alle vier Wrangler-Konfigurationen setzen `workers_dev: false` und `preview_urls: false`. Es werden keine öffentlichen Ersatzadressen oder externen Proxy-Fetches verwendet.
+
+Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlüssel je Spiel. Zuvor unter einer alten Worker-Adresse gespeicherte Daten werden durch den Ursprungswechsel nicht automatisch übertragen. Die Merken-Funktionen bleiben freiwillig. Ein neues Spiel erhält künftig ebenfalls einen obst.party-Pfad und einen ausschließlich intern erreichbaren Worker.
