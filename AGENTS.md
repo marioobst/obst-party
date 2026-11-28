@@ -30,3 +30,7 @@ Seit Marios Vorgabe vom 28. November 2026 beginnen alle Spielnamen mit „Obst�
 ## Obstland
 
 Seit 28. November 2026 gehört Obstland als sechstes Spiel hinzu: eigener Ordner und Repository `obstland`, öffentliche Adresse `/obstland`, private Service-Bindung `OBSTLAND`. Mario wünscht für dieses Spiel Ton standardmäßig an; hörbar nach der ersten bewussten Spielaktion und jederzeit abschaltbar. Die anderen Spiele behalten ihre Toneinstellungen.
+
+## Vollständige Änderungen prüfen
+
+Die Portal-CI prüft Pushes auf `main` und fertige Pull Requests nach `main`. Unvollständige Dateiübertragungen auf Arbeitszweigen sollen keine Paketprüfung auslösen. Einen Pull Request erst nach vollständiger Übertragung öffnen oder bis dahin als Entwurf führen; bei weiteren unvollständigen Übertragungen wieder in den Entwurfsstatus wechseln. Die Tests und Paketprüfungen selbst vollständig beibehalten. Dieses Auslösermuster auch für neue Spiele verwenden. Benachrichtigungen nicht pauschal abschalten und historische Fehlversuche nicht löschen.
