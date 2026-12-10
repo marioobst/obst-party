@@ -1,0 +1,89 @@
+OBST.PARTY – EIGENSTÄNDIGER FTP-EXPORT
+
+UPLOAD
+
+1. Öffne den Ordner „website“ in diesem Paket.
+2. Lade seinen GESAMTEN INHALT mit einem FTP-/SFTP-Programm in den gewünschten
+   öffentlichen Webordner Deines Webhostings. Alle Unterordner mit übertragen.
+3. Rufe die zugehörige Webadresse auf. Fertig.
+
+Beispiele für denselben unveränderten Inhalt:
+  https://meine-domain.de/
+  https://spiele.meine-domain.de/
+  https://meine-domain.de/freizeit/obst/
+
+Die Datei index.html muss direkt im gewählten Zielordner liegen.
+Der übergeordnete Ordner FTP-Export, diese Anleitung und EXPORT-INFO.json
+müssen nicht öffentlich hochgeladen werden. Der Unterordner „lizenzen“ in
+„website“ gehört zum Upload und enthält die mitzuliefernden Lizenzhinweise.
+
+VORAUSSETZUNGEN
+
+Ein gewöhnliches Webhosting, das Dateien über HTTP oder HTTPS ausliefert,
+index.html als Startseite öffnet und .js als JavaScript ausliefert.
+Ein reiner FTP-Dateispeicher ohne öffentliche Website reicht nicht aus.
+PHP, Datenbank, Node.js, Cloudflare, Workers, npm und Rewrite-Regeln sind auf
+dem Zielserver nicht erforderlich. HTTPS empfiehlt sich für alle modernen
+Browserfunktionen, insbesondere Zwischenablage und Geräte-Teilen.
+Zum lokalen Testen einen Webserver verwenden; ein Doppelklick auf index.html
+(file://) reicht für die JavaScript-Module der Spiele nicht aus.
+
+ENTHALTEN
+
+Spieleübersicht und alle sechs Spiele: Obstfangen!, Obstgartenwache,
+Obst-Fusion, Obst-Rallye, OBST ’n PLOPP und Obstland. Dazu alle zugehörigen
+Informationsseiten, Bilder, Stile und Programmdateien. Die Impressumsseiten
+enthalten ein kleines Kontaktformular, das eine Nachricht in Deiner E-Mail-App
+vorbereitet. Du sendest sie dort selbst ab. Direktes Versenden von der Website
+erfordert einen serverseitigen E-Mail-Dienst und ist im rein statischen Paket
+nicht enthalten. Die Datenschutzhinweise beschreiben dieses Verhalten.
+Kein Spiel wird vom
+Original auf obst.party nachgeladen. Externe Quellenlinks und freiwillig
+aufgerufene Teilen-Dienste bleiben externe Links.
+
+Navigation und Ressourcen verwenden relative Pfade. Canonical-Adresse,
+Teilen-Menüs und Metadaten passen sich im Browser automatisch an Domain und
+Unterverzeichnis an. Die Verzeichnisadressen enden mit „/“. Frühere Namen
+und .html-Adressen führen über statische Weiterleitungsseiten weiter.
+Diese liefern ohne Serverkonfiguration keinen HTTP-301/308-Status.
+Eine eigene 404.html liegt bei; ihre automatische Nutzung als Fehlerseite
+hängt von der Konfiguration des Zielhostings ab.
+
+Spiellogik, Toneinstellungen und freiwillige Speicherfunktionen bleiben
+erhalten. Obstland beginnt mit eingeschaltetem Ton nach der ersten bewussten
+Spielaktion. Bestände einer anderen Domain werden nicht übertragen.
+Mehrere Kopien auf derselben Domain teilen sich die lokalen Speicherschlüssel
+des jeweiligen Spiels; Unterverzeichnisse trennen localStorage nicht.
+
+ÖFFENTLICHE VERÖFFENTLICHUNG UND VORSCHAUBILDER
+
+Für Suchmaschinen und Social-Media-Vorschaubilder ist eine feste Zieladresse
+sinnvoll: Manche Vorschau-Bots führen kein JavaScript aus und benötigen
+absolute Bildadressen bereits im HTML. Sobald die Zieladresse feststeht,
+kann das Paket im Quellprojekt mit folgendem Befehl erneut erzeugt werden:
+
+  npm run export:ftp -- --url https://meine-domain.de/freizeit/obst/
+
+Dieser Export enthält zusätzlich eine Sitemap und absolute statische
+Metadaten für die angegebene Adresse. Auch er bleibt im Browser verschiebbar.
+Ohne --url bleibt das Paket universell; es enthält keine Sitemap mit einer
+erfundenen Zieladresse. Fürs Spielen ist eine feste Zieladresse nicht nötig.
+
+Die ursprünglichen Betreiber- und Kontaktangaben von Mario sind enthalten.
+Anbieterspezifische Cloudflare-Hostingtexte wurden in dieser Kopie neutral
+formuliert. Vor einer Veröffentlichung Angaben zum tatsächlich verwendeten
+Hoster (Anbieter, Protokolle, Speicherfristen) in den Datenschutzhinweisen
+ergänzen; bei einem Betreiberwechsel auch Impressum und Kontakt anpassen.
+Quellcode- und Bildlizenzen stehen im Ordner „website/lizenzen“.
+
+ERNEUT ERZEUGEN UND PRÜFEN (NUR IM QUELLPROJEKT)
+
+  npm run export:ftp
+  npm run check:ftp
+  npm run preview:ftp
+
+Node.js 22 oder neuer und die fünf getrennten Spiele-Projektordner werden
+nur beim Erzeugen benötigt. Der fertige Uploadordner benötigt sie nicht.
+Der Export ist ein Stand der lokalen Quellen zum Erstellungszeitpunkt;
+spätere Änderungen der Live-Seite aktualisieren ihn nicht automatisch.
+Die bestehende Cloudflare-Veröffentlichung wird durch den Export nicht geändert.

@@ -22,8 +22,19 @@ function assets(directory){return {async fetch(request){
  }catch{return new Response('Projekt bitte zuerst bauen: npm run build',{status:503});}
  }};}
 const env={ASSETS:assets(path.join(root,'public')),GARTENWACHE:assets(path.join(root,'gartenwache/dist')),FRUCHTFUSION:assets(path.join(root,'fruchtfusion/dist')),OBST_RALLYE:assets(path.join(root,'obst-rallye/dist')),OBST_N_PLOPP:assets(path.join(root,'obst-n-plopp/dist')),OBSTLAND:assets(path.join(root,'obstland/dist'))};
+const contactPreview=process.env.CONTACT_PREVIEW==='1';
+if(contactPreview){env.CONTACT_EMAIL={async send(){return {messageId:'local-preview-only'};}};env.CONTACT_LIMIT={async limit(){return {success:true};}};}
 const server=createServer(async(req,res)=>{
- try{const response=await worker.fetch(new Request('http://127.0.0.1:8787'+req.url,{method:req.method,headers:req.headers}),env);res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}
+ try{
+  const init={method:req.method,headers:{...req.headers,'cf-connecting-ip':'127.0.0.1'}};
+  if(!['GET','HEAD'].includes(req.method)){init.body=req;init.duplex='half';}
+  let response=await worker.fetch(new Request('http://127.0.0.1:8787'+req.url,init),env);
+  if(contactPreview&&response.status===200&&req.url.includes('/api/kontakt')){
+   if(response.headers.get('Content-Type')?.includes('application/json'))response=new Response(JSON.stringify({ok:true,message:'Lokale Vorschau: Formular geprüft. Es wurde keine E-Mail versendet.'}),{headers:response.headers});
+   else response=new Response((await response.text()).replace('Deine Nachricht wurde zur Zustellung an Mario übergeben. Danke!','Lokale Vorschau: Formular geprüft. Es wurde keine E-Mail versendet.'),{headers:response.headers});
+  }
+  res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));
+ }
  catch{res.writeHead(500,{'Content-Type':'text/plain'});res.end('Preview failed.');}
 });
 server.listen(8787,'127.0.0.1',()=>console.log('Spielhalle mit Spielpfaden: http://127.0.0.1:8787/'));

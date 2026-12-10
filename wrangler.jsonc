@@ -34,5 +34,21 @@
       "binding": "OBSTLAND",
       "service": "obstland"
     }
+  ],
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "destination_address": "party@marioobst.com"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "2026121051",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    }
   ]
 }
