@@ -1,4 +1,5 @@
 // Public entrance. Games are separate Workers reached only through service bindings.
+import {contactRoute,handleContact} from './contact-worker.mjs';
 export const games=Object.freeze([
   {path:'/obstgartenwache',binding:'GARTENWACHE'},
   {path:'/obst-fusion',binding:'FRUCHTFUSION'},
@@ -12,6 +13,7 @@ export const aliases=Object.freeze([{from:'/gartenwache',to:'/obstgartenwache'},
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
+    if(contactRoute(url.pathname))return handleContact(request,env);
     if(!['GET','HEAD'].includes(request.method))return new Response('Diese Website unterstützt nur GET und HEAD.',{status:405,headers:{Allow:'GET, HEAD','Content-Type':'text/plain; charset=utf-8'}});
     const alias=aliases.find(a=>url.pathname===a.from||url.pathname.startsWith(a.from+'/'));
     if(alias){url.pathname=alias.to+url.pathname.slice(alias.from.length);if(url.pathname===alias.to+'/')url.pathname=alias.to;return Response.redirect(url.href,308);}

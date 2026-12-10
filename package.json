@@ -9,8 +9,11 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "export:ftp": "node scripts/export-ftp.mjs",
+    "check:ftp": "node --test scripts/export-ftp.test.mjs && node scripts/check-ftp.mjs",
+    "preview:ftp": "node scripts/preview-ftp.mjs",
     "check": "npm test && npm run build && node scripts/check.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "node --test worker.test.mjs"
+    "test": "node --test worker.test.mjs contact-worker.test.mjs legal.test.mjs"
   }
 }

@@ -18,6 +18,14 @@ Die Startseite bietet sechs große illustrierte Spielkarten. Das bisherige Obstf
 
 [Obstfangen auf schmalem Bildschirm](docs/obstfangen-mobile.jpg)
 
+## Eigenständiger FTP-Export
+
+`npm run export:ftp` erzeugt `FTP-Export/website/` mit der Spielhalle, allen sechs Spielen und ihren Informationsseiten sowie `obst-party-ftp.zip`. Den gesamten Inhalt von `website` in einen beliebigen öffentlichen Webordner hochladen. Domain, Subdomain und Unterverzeichnis funktionieren mit demselben Paket. Auf dem Zielserver genügen statische Dateien und `index.html`; Node.js, Cloudflare und Rewrite-Regeln sind dort nicht erforderlich.
+
+Zum Erzeugen werden Node.js 22+ und die fünf getrennten Spiele-Checkouts in diesem Arbeitsbereich benötigt. Der Export baut ihre lokalen Quellen neu, sammelt nur Veröffentlichungsdateien, verwendet relative Pfade und `.js`-Module und passt Teilen-Adressen im Browser an die aufgerufene Installation an. `npm run check:ftp` prüft das Paket; `npm run preview:ftp` bietet eine gewöhnliche statische Vorschau sowohl an der Wurzel als auch unter `/test/unterordner/spielhalle/`.
+
+Für feste absolute Metadaten für Social-Media-Bots und eine Sitemap: `npm run export:ftp -- --url https://example.org/spielhalle/`. Ohne Zieladresse bleiben die Metadaten relativ und werden im Browser vervollständigt. [Uploadanleitung und Grenzen](docs/FTP-ANLEITUNG.txt). Exportordner und ZIP bleiben außerhalb der Git-Versionierung. Die bestehenden Workers-Konfigurationen und die Live-Veröffentlichung werden durch den Export nicht verändert.
+
 ## Entwickeln
 
 Node.js 22 oder neuer. Keine npm-Abhängigkeiten zum Bauen oder Spielen.
@@ -57,6 +65,8 @@ Maus, Finger, Pfeiltasten, A/D oder große Lenktasten bewegen den Korb. Gute Fr�
 Gartenwache öffnet über einen normalen Link im selben Tab. Es wird vorher weder eingebettet noch vorgeladen. Auf der Übersicht laufen keine Spielschleifen.
 
 ## Datenschutz und Teilen
+
+Seit dem 10. Dezember 2026 sind die neue Autorenglück-Zustellanschrift, `party@marioobst.com` und ein kleines Kontaktformular für alle Angebote vorbereitet. Datenfluss, Schutzmaßnahmen, geprüfte Cloudflare-Einstellungen und der freigegebene Veröffentlichungsschritt stehen in [Kontakt und Datenschutz](docs/KONTAKT-DATENSCHUTZ.md). Die statische FTP-Kopie verwendet einen ausdrücklich als solchen bezeichneten E-Mail-Entwurf.
 
 Keine Cookies, Analysen, Konten, Besuchertracking oder dauerhafte Speicherung auf obst.party. Spielstand und Toneinstellung des Obstfangspiels existieren nur im Arbeitsspeicher und werden beim Verlassen verworfen. Gartenwache, Fruchtfusion und Obst-Rallye bieten jeweils freiwillige lokale Merken-Funktionen mit getrennten Schlüsseln; deren eigene Datenschutzhinweise erklären sie.
 
